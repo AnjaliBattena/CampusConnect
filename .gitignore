@@ -1,0 +1,12 @@
+**/node_modules/
+**/target/
+**/dist/
+**/build/
+**/.env
+**/.env.*
+!**/.env.example
+/campus-placement/uploads/resumes/
+**/*.log
+**/.idea/
+**/.vscode/
+.DS_Store
