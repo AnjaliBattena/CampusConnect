@@ -23,8 +23,7 @@ public class SecurityConfig {
 
     private final JwtAuthenticationConverter jwtAuthenticationConverter;
 
-    public SecurityConfig(
-            JwtAuthenticationConverter jwtAuthenticationConverter) {
+    public SecurityConfig(JwtAuthenticationConverter jwtAuthenticationConverter) {
         this.jwtAuthenticationConverter = jwtAuthenticationConverter;
     }
 
@@ -44,42 +43,30 @@ public class SecurityConfig {
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
             .authorizeHttpRequests(auth -> auth
-
                 .requestMatchers("/", "/error", "/favicon.ico").permitAll()
-
                 .requestMatchers("/api/auth/**").permitAll()
-
                 .requestMatchers(HttpMethod.GET, "/api/companies/**")
-                .hasAnyRole("ADMIN", "STUDENT")
-
+                    .hasAnyRole("ADMIN", "STUDENT")
                 .requestMatchers(HttpMethod.GET, "/api/students/profile")
-                .hasRole("STUDENT")
-
+                    .hasRole("STUDENT")
                 .requestMatchers(HttpMethod.PUT, "/api/students/profile")
-                .hasRole("STUDENT")
-
+                    .hasRole("STUDENT")
                 .requestMatchers(HttpMethod.POST, "/api/students/profile/resume")
-                .hasRole("STUDENT")
-
+                    .hasRole("STUDENT")
                 .requestMatchers(HttpMethod.GET, "/api/students/profile/resume")
-                .hasRole("STUDENT")
-               .requestMatchers(HttpMethod.DELETE, "/api/students/profile/resume")
-.hasRole("STUDENT")
-
+                    .hasRole("STUDENT")
+                .requestMatchers(HttpMethod.DELETE, "/api/students/profile/resume")
+                    .hasRole("STUDENT")
                 .requestMatchers("/api/students/**",
                         "/api/companies/**",
                         "/api/placements/**")
-                .hasRole("ADMIN")
-
+                    .hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/applications")
-                .hasRole("STUDENT")
-
+                    .hasRole("STUDENT")
                 .requestMatchers(HttpMethod.GET, "/api/applications/my")
-                .hasRole("STUDENT")
-
+                    .hasRole("STUDENT")
                 .requestMatchers("/api/applications/**")
-                .hasRole("ADMIN")
-
+                    .hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .oauth2ResourceServer(oauth2 ->
@@ -96,9 +83,10 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-            List.of("http://localhost:5173")
-        );
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:5173",
+            "https://campusconnect-frontend-gz0s.onrender.com"
+        ));
 
         configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
