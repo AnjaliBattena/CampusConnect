@@ -1,9 +1,5 @@
 # CampusConnect
 
-**Your campus. Your opportunities. Your future.**
+🚀 Live Website: https://campusconnect-frontend-gz0s.onrender.com
 
-🚀 **Live Demo:** https://campusconnect-frontend-gz0s.onrender.com
-
-**Backend API:** https://campusconnect-dlw2.onrender.com
-
-A Campus Placement Management System built using Java, Spring Boot, React, and PostgreSQL.
+A Full Stack Campus Placement Management System built using React, Spring Boot and PostgreSQL.
