@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API = "http://localhost:8080";
+const API = "https://campusconnect-dlw2.onrender.com";
 
 async function apiFetch(url, options = {}) {
   const token = localStorage.getItem("campusToken");
